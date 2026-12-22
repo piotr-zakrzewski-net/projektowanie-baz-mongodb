@@ -1,0 +1,29 @@
+services:
+  mongo:
+    image: mongo:8.0
+    container_name: multikino-mongo
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db        # dane przetrwają restart
+      - ./mongo:/scripts:ro        # twoje skrypty widoczne w kontenerze
+      - ./tests:/tests:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mongo-init:
+    image: mongo:8.0
+    depends_on:
+      mongo:
+        condition: service_healthy   # czeka, aż baza odpowiada
+    volumes:
+      - ./mongo:/scripts:ro
+    entrypoint: ["mongosh", "mongodb://mongo:27017/?directConnection=true", "--quiet", "/scripts/init.js"]
+    restart: "no"
+
+volumes:
+  mongo_data:
