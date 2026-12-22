@@ -1,7 +1,6 @@
-from faker import Faker
 from datetime import datetime, timedelta
 import random
-from helpers import to_datetime
+from helpers import to_datetime, fake
 
 TITLE_FIRST_ELEMENT = ["Wielki", "Mały", "Nowy", "Stary", "Czarny", "Biały", "Złoty", "Srebrny", "Czerwony", "Niebieski"]
 TITLE_SECOND_ELEMENT = ["Pies", "Kot", "Królik", "Lew", "Tygrys", "Słoń", "Żyrafa", "Małpa", "Kangur", "Koala"]
@@ -12,7 +11,6 @@ AGE_CATEGORIES = {"7+": 7, "12+": 12, "15+": 15, "18+": 18}
 
 COUNTRIES = ["Polska", "USA", "Wielka Brytania", "Francja", "Niemcy", "Włochy", "Hiszpania", "Japonia"]
 
-fake = Faker("pl_PL")
 
 def movie_status(premiere_date, now) -> str:
     if premiere_date > now:

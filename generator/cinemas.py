@@ -1,6 +1,6 @@
 import string
 from faker import Faker
-from helpers import chance
+from helpers import chance, fake
 import random
 
 CITIES = {
@@ -13,8 +13,6 @@ CITIES = {
     "Katowice": [19.02, 50.26],
     "Szczecin": [14.55, 53.43],
 }
-
-fake = Faker("pl_PL")
 
 
 def seat_type(row_index: int, rows_count: int, seat_num: int) -> str:

@@ -1,7 +1,12 @@
 from datetime import datetime
 from decimal import Decimal
 from bson.decimal128 import Decimal128
+from faker import Faker
 import random
+
+
+fake = Faker("pl_PL")
+
 
 def dec(value):
     return Decimal128(Decimal(value))
@@ -11,3 +16,6 @@ def to_datetime(value):
 
 def chance(probability: float) -> bool:
     return random.random() < probability
+
+def phone() -> str: 
+    return str(random.randint(100000000, 999999999))
