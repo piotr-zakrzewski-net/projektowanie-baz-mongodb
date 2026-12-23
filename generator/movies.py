@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 import random
-from helpers import to_datetime, fake
+from helpers import to_datetime, fake, DAYS_IN_CINEMAS
 
 TITLE_FIRST_ELEMENT = ["Wielki", "Mały", "Nowy", "Stary", "Czarny", "Biały", "Złoty", "Srebrny", "Czerwony", "Niebieski"]
 TITLE_SECOND_ELEMENT = ["Pies", "Kot", "Królik", "Lew", "Tygrys", "Słoń", "Żyrafa", "Małpa", "Kangur", "Koala"]
@@ -15,7 +15,7 @@ COUNTRIES = ["Polska", "USA", "Wielka Brytania", "Francja", "Niemcy", "Włochy",
 def movie_status(premiere_date, now) -> str:
     if premiere_date > now:
         return "upcoming"
-    elif premiere_date >= now - timedelta(days=30):
+    elif premiere_date >= now - timedelta(days=DAYS_IN_CINEMAS):
         return "now_showing"
     else:
         return "archived"
@@ -35,7 +35,7 @@ def generate_movies(people, count=300):
         chosen = random.sample(people, directors_num + cast_num)
         directors = [person_ref(p) for p in chosen[:directors_num]]
         actors = [person_ref(p) for p in chosen[directors_num:]]
-        premiere_date = fake.date_between(start_date="-3y", end_date="+30d")
+        premiere_date = fake.date_between(start_date="-1y", end_date="+30d")
         title = f"{fake.random_element(TITLE_FIRST_ELEMENT)} {fake.random_element(TITLE_SECOND_ELEMENT)}"
         genres = random.sample(GENRES, k=random.randint(1, 3))
         age_category = random.choice(list(AGE_CATEGORIES))

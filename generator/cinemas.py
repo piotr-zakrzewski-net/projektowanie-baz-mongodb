@@ -1,6 +1,7 @@
 import string
 from faker import Faker
 from helpers import chance, fake
+from enums import SEAT_STANDARD, SEAT_VIP, SEAT_ACCESSIBLE
 import random
 
 CITIES = {
@@ -17,10 +18,10 @@ CITIES = {
 
 def seat_type(row_index: int, rows_count: int, seat_num: int) -> str:
     if row_index == 0 and seat_num in [1, 2]: 
-        return "accessible"
+        return SEAT_ACCESSIBLE
     if row_index >= rows_count - 2:
-        return "VIP"
-    return "standard"
+        return SEAT_VIP
+    return SEAT_STANDARD
 
 
 def generate_seats(rows_count: int, seats_in_row: int) -> list[dict]: 
