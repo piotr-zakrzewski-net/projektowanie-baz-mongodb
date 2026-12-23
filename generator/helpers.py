@@ -7,6 +7,8 @@ import random
 
 fake = Faker("pl_PL")
 
+DAYS_IN_CINEMAS = 40
+
 
 def dec(value):
     return Decimal128(Decimal(value))
