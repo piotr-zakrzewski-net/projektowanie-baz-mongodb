@@ -2,7 +2,11 @@ ROLES = ["Administrator", "Coordinator", "Cashier", "Customer"]
 USER_STATUSES = ["active", "blocked"]
 
 DISCOUNT_TYPES = ["reduced", "group"]
-VOUCHER_STATUSES = ["active", "redeemed", "expired"]
+
+VOUCHER_ACTIVE = "active"
+VOUCHER_REDEEMED = "redeemed"
+VOUCHER_EXPIRED = "expired"
+VOUCHER_STATUSES = [VOUCHER_ACTIVE, VOUCHER_REDEEMED, VOUCHER_EXPIRED]
 
 FORMATS = ["2D", "3D", "IMAX"]        
 SEAT_STANDARD = "standard"
